@@ -70,6 +70,10 @@
           <a href="#" class="nav-item" :class="{ active: currentView === 'team' }" @click.prevent="currentView = 'team'">
             <span class="nav-icon">👥</span> 团队活动
           </a>
+          <a href="#" class="nav-item new-item" :class="{ active: currentView === 'find-guide' }" @click.prevent="currentView = 'find-guide'">
+            <span class="nav-icon">🙋</span> 寻找导游
+            <span class="badge-new">NEW</span>
+          </a>
           <a href="#" class="nav-item" :class="{ active: currentView === 'expert' }" @click.prevent="currentView = 'expert'">
             <span class="nav-icon">🏆</span> 户外达人
           </a>
@@ -461,6 +465,218 @@
             </div>
           </div>
         </div>
+
+        <!-- 寻找导游界面 -->
+        <div v-if="currentView === 'find-guide'" class="find-guide-page">
+          <!-- 目的地搜索 -->
+          <div class="fg-hero">
+            <h2>找到你的专属户外导游</h2>
+            <p>搜索目的地，匹配当地持证专业导游</p>
+            <div class="fg-search-box">
+              <span class="fg-search-icon">🔍</span>
+              <input
+                type="text"
+                v-model="placeQuery"
+                placeholder="搜索地点，如：川西、黄山、贡嘎..."
+                @keyup.enter="searchGuides"
+              />
+              <button class="fg-search-btn" @click="searchGuides">搜索导游</button>
+            </div>
+            <div class="fg-hot-places">
+              <span>热门目的地：</span>
+              <button
+                v-for="p in hotPlaces"
+                :key="p"
+                class="fg-place-tag"
+                :class="{ active: placeQuery === p }"
+                @click="selectPlace(p)"
+              >{{ p }}</button>
+            </div>
+          </div>
+
+          <!-- 筛选栏 -->
+          <div class="fg-filter-bar">
+            <div class="fg-filter-item">
+              <label>服务地点</label>
+              <select v-model="filterPlace">
+                <option value="">全部</option>
+                <option v-for="p in allPlaces" :key="p" :value="p">{{ p }}</option>
+              </select>
+            </div>
+            <div class="fg-filter-item">
+              <label>导游类型</label>
+              <select v-model="filterType">
+                <option value="">全部</option>
+                <option v-for="t in guideTypes" :key="t" :value="t">{{ t }}</option>
+              </select>
+            </div>
+            <div class="fg-filter-item">
+              <label>语言</label>
+              <select v-model="filterLang">
+                <option value="">全部</option>
+                <option>普通话</option>
+                <option>英语</option>
+                <option>粤语</option>
+                <option>藏语</option>
+              </select>
+            </div>
+            <div class="fg-filter-item">
+              <label>价格排序</label>
+              <select v-model="sortPrice">
+                <option value="">默认</option>
+                <option value="asc">价格从低到高</option>
+                <option value="desc">价格从高到低</option>
+              </select>
+            </div>
+            <button class="fg-reset-btn" @click="resetFilters">重置</button>
+          </div>
+
+          <!-- 导游列表 -->
+          <div class="fg-section-header">
+            <h3>为你找到 <span class="highlight">{{ filteredGuides.length }}</span> 位导游</h3>
+          </div>
+          <div class="fg-guide-list">
+            <div class="fg-guide-card" v-for="g in filteredGuides" :key="g.id">
+              <div class="fg-avatar" :style="{ background: g.color }">{{ g.name.charAt(0) }}</div>
+              <div class="fg-guide-main">
+                <div class="fg-guide-name-row">
+                  <h4>{{ g.name }}</h4>
+                  <span class="fg-verified" v-if="g.verified" title="持证导游">🛡️ 持证</span>
+                  <span class="fg-exp">{{ g.years }}年经验</span>
+                </div>
+                <p class="fg-intro">{{ g.intro }}</p>
+                <div class="fg-tag-row">
+                  <span class="fg-tag" v-for="t in g.tags" :key="t">{{ t }}</span>
+                </div>
+                <div class="fg-place-row">
+                  <span>📍 服务地点：</span>
+                  <span class="fg-place-chip" v-for="p in g.places" :key="p">{{ p }}</span>
+                </div>
+                <div class="fg-lang-row">🗣️ {{ g.languages.join(' / ') }}</div>
+              </div>
+              <div class="fg-guide-side">
+                <div class="fg-rating">
+                  <span class="fg-rating-score">{{ g.rating }}</span>
+                  <span class="fg-rating-reviews">{{ g.reviews }}条评价</span>
+                </div>
+                <div class="fg-orders">已服务 {{ g.orders }} 单</div>
+                <div class="fg-price-row">
+                  <span class="fg-price">¥{{ g.price }}</span>
+                  <span class="fg-price-unit">/天</span>
+                </div>
+                <button class="fg-book-btn" @click="openBooking(g)">立即预约</button>
+              </div>
+            </div>
+            <div class="fg-empty" v-if="filteredGuides.length === 0">
+              <p>🌤️ 没有找到匹配的导游</p>
+              <button class="fg-reset-btn" @click="resetFilters">清除筛选条件</button>
+            </div>
+          </div>
+
+          <!-- 我的预约订单 -->
+          <div class="fg-orders-section" v-if="myOrders.length > 0">
+            <div class="fg-section-header">
+              <h3>我的<span class="highlight">预约订单</span></h3>
+            </div>
+            <div class="fg-order-item" v-for="(o, i) in myOrders" :key="i">
+              <div class="fg-order-guide" :style="{ background: o.color }">{{ o.guide.charAt(0) }}</div>
+              <div class="fg-order-info">
+                <strong>{{ o.guide }}</strong>
+                <span>{{ o.place }} · {{ o.date }} · {{ o.days }}天{{ o.people }}人</span>
+              </div>
+              <div class="fg-order-contact">{{ o.contact }} {{ maskPhone(o.phone) }}</div>
+              <span class="fg-order-status">待导游确认</span>
+              <div class="fg-order-price">¥{{ o.total }}</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 预约弹窗 -->
+        <div class="fg-modal-mask" v-if="bookingGuide" @click.self="closeBooking">
+          <div class="fg-modal">
+            <div class="fg-modal-header">
+              <h3>预约导游</h3>
+              <button class="fg-modal-close" @click="closeBooking">✕</button>
+            </div>
+            <div class="fg-modal-guide">
+              <div class="fg-avatar small" :style="{ background: bookingGuide.color }">{{ bookingGuide.name.charAt(0) }}</div>
+              <div>
+                <strong>{{ bookingGuide.name }}</strong>
+                <p>{{ bookingGuide.places.join('、') }} · ¥{{ bookingGuide.price }}/天 · 评分 {{ bookingGuide.rating }}</p>
+              </div>
+            </div>
+            <div class="fg-form-grid">
+              <div class="fg-form-field">
+                <label>目的地 *</label>
+                <select v-model="orderForm.place">
+                  <option v-for="p in bookingGuide.places" :key="p" :value="p">{{ p }}</option>
+                </select>
+              </div>
+              <div class="fg-form-field">
+                <label>出发日期 *</label>
+                <input type="date" v-model="orderForm.date" :min="today" />
+              </div>
+              <div class="fg-form-field">
+                <label>行程天数 *</label>
+                <select v-model.number="orderForm.days">
+                  <option :value="1">1天</option>
+                  <option :value="2">2天</option>
+                  <option :value="3">3天</option>
+                  <option :value="4">4天</option>
+                  <option :value="5">5天及以上</option>
+                </select>
+              </div>
+              <div class="fg-form-field">
+                <label>出行人数 *</label>
+                <select v-model.number="orderForm.people">
+                  <option v-for="n in 10" :key="n" :value="n">{{ n }}人</option>
+                </select>
+              </div>
+              <div class="fg-form-field">
+                <label>联系人 *</label>
+                <input type="text" v-model="orderForm.contact" placeholder="您的姓名" />
+              </div>
+              <div class="fg-form-field">
+                <label>手机号 *</label>
+                <input type="tel" v-model="orderForm.phone" maxlength="11" placeholder="用于导游联系您" />
+              </div>
+              <div class="fg-form-field full">
+                <label>备注（选填）</label>
+                <textarea v-model="orderForm.note" rows="2" placeholder="如装备租赁、特殊饮食、摄影需求等"></textarea>
+              </div>
+            </div>
+            <div class="fg-bill">
+              <div class="fg-bill-row">
+                <span>¥{{ bookingGuide.price }} × {{ orderForm.days }}天</span>
+                <span>¥{{ orderTotal }}</span>
+              </div>
+              <div class="fg-bill-row" v-if="orderForm.people > 1">
+                <span>超出 {{ orderForm.people - 1 }} 人服务费 ¥{{ Math.round(bookingGuide.price * 0.1) }}/人/天</span>
+                <span>¥{{ extraFee }}</span>
+              </div>
+              <div class="fg-bill-row total">
+                <span>预计合计</span>
+                <span class="fg-bill-total">¥{{ orderGrandTotal }}</span>
+              </div>
+            </div>
+            <p class="fg-form-error" v-if="orderError">{{ orderError }}</p>
+            <div class="fg-modal-footer">
+              <button class="fg-cancel-btn" @click="closeBooking">取消</button>
+              <button class="fg-submit-btn" @click="submitOrder">提交预约订单</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 预约成功弹窗 -->
+        <div class="fg-modal-mask" v-if="orderSuccess">
+          <div class="fg-modal success">
+            <div class="fg-success-icon">✅</div>
+            <h3>预约提交成功！</h3>
+            <p>{{ orderSuccess.guide }} 将在 24 小时内联系您确认行程</p>
+            <p class="fg-success-order">订单编号：{{ orderSuccess.no }}</p>
+            <button class="fg-submit-btn" @click="orderSuccess = null">完成</button>
+          </div>
+        </div>
       </main>
 
       <!-- 右侧栏 -->
@@ -505,7 +721,7 @@
 </template>
 
 <script setup>
-import { ref, reactive, computed } from 'vue'
+import { ref, reactive, computed, onMounted } from 'vue'
 
 const currentView = ref('')
 
@@ -720,6 +936,237 @@ function useTool(tool) {
   activeMapTool.value = ''
   tool.disabled = false
 }
+
+/* ===== 寻找导游界面状态 ===== */
+const placeQuery = ref('')
+const searchedPlace = ref('')
+const hotPlaces = ['川西', '黄山', '武功山', '贡嘎', '雨崩', '莫干山']
+
+const allPlaces = ['川西', '黄山', '武功山', '贡嘎', '雨崩', '莫干山', '秦岭', '四姑娘山']
+const guideTypes = ['登山向导', '徒步领队', '摄影导游', '亲子导游', '自驾向导']
+const filterPlace = ref('')
+const filterType = ref('')
+const filterLang = ref('')
+const sortPrice = ref('')
+
+function searchGuides() {
+  searchedPlace.value = placeQuery.value.trim()
+  const hit = allPlaces.find(p => p.includes(searchedPlace.value) || searchedPlace.value.includes(p))
+  filterPlace.value = hit || ''
+}
+
+function selectPlace(p) {
+  placeQuery.value = p
+  searchGuides()
+}
+
+function resetFilters() {
+  placeQuery.value = ''
+  searchedPlace.value = ''
+  filterPlace.value = ''
+  filterType.value = ''
+  filterLang.value = ''
+  sortPrice.value = ''
+}
+
+const guides = ref([
+  {
+    id: 1, name: '扎西顿珠', verified: true, years: 12, rating: '4.9', reviews: '1286', orders: 860,
+    price: 680, color: '#4a6741', type: '登山向导',
+    intro: '土生土长的康巴汉子，熟悉川西高原每条沟谷，高海拔经验丰富，常年带队贡嘎、四姑娘山。',
+    tags: ['高海拔专家', '急救认证', '露营达人'],
+    places: ['川西', '贡嘎', '四姑娘山'],
+    languages: ['普通话', '藏语', '英语'],
+  },
+  {
+    id: 2, name: '陈晓峰', verified: true, years: 8, rating: '4.8', reviews: '942', orders: 610,
+    price: 520, color: '#5c4a3a', type: '徒步领队',
+    intro: '专注黄山及周边徒步线路，路线规划细致，擅长带新手完成第一次户外徒步。',
+    tags: ['新手友好', '路线规划', '摄影跟拍'],
+    places: ['黄山', '莫干山'],
+    languages: ['普通话', '英语'],
+  },
+  {
+    id: 3, name: '李梅', verified: true, years: 6, rating: '4.9', reviews: '1103', orders: 720,
+    price: 480, color: '#3a4a5c', type: '亲子导游',
+    intro: '前小学教师转型户外教育，亲子活动设计经验丰富，注重安全与自然科普。',
+    tags: ['亲子友好', '自然科普', '细致耐心'],
+    places: ['莫干山', '黄山'],
+    languages: ['普通话', '粤语'],
+  },
+  {
+    id: 4, name: '阿旺', verified: false, years: 10, rating: '4.7', reviews: '538', orders: 340,
+    price: 880, color: '#6b4a5c', type: '摄影导游',
+    intro: '户外摄影师兼向导，知道每个机位的最佳到达时间，梅里雨崩线路深耕多年。',
+    tags: ['摄影指导', '星空拍摄', '日出机位'],
+    places: ['雨崩', '川西'],
+    languages: ['普通话', '藏语'],
+  },
+  {
+    id: 5, name: '王铁军', verified: true, years: 15, rating: '4.8', reviews: '1675', orders: 980,
+    price: 750, color: '#5a7a4a', type: '自驾向导',
+    intro: '川藏线老司机，车队保障经验丰富，越野救援持证，自带对讲机与拖车绳。',
+    tags: ['车队保障', '越野救援', '改装经验'],
+    places: ['川西', '贡嘎', '秦岭'],
+    languages: ['普通话'],
+  },
+  {
+    id: 6, name: '小鹿', verified: false, years: 4, rating: '4.6', reviews: '289', orders: 160,
+    price: 380, color: '#4a5c6b', type: '徒步领队',
+    intro: '年轻活力型领队，武功山反穿线路走过30余次，擅长轻装快线与帐篷露营教学。',
+    tags: ['性价比高', '露营教学', '氛围担当'],
+    places: ['武功山'],
+    languages: ['普通话', '英语'],
+  },
+])
+
+const filteredGuides = computed(() => {
+  let list = guides.value.slice()
+  if (searchedPlace.value && !filterPlace.value) {
+    const q = searchedPlace.value
+    list = list.filter(g =>
+      g.places.some(p => p.includes(q) || q.includes(p)) ||
+      g.intro.includes(q) || g.tags.some(t => t.includes(q))
+    )
+  }
+  if (filterPlace.value) list = list.filter(g => g.places.includes(filterPlace.value))
+  if (filterType.value) list = list.filter(g => g.type === filterType.value)
+  if (filterLang.value) list = list.filter(g => g.languages.includes(filterLang.value))
+  if (sortPrice.value === 'asc') list.sort((a, b) => a.price - b.price)
+  if (sortPrice.value === 'desc') list.sort((a, b) => b.price - a.price)
+  return list
+})
+
+/* 预约弹窗与订单 */
+const bookingGuide = ref(null)
+const orderSuccess = ref(null)
+const orderError = ref('')
+const myOrders = ref([])
+const today = new Date().toISOString().slice(0, 10)
+
+const orderForm = reactive({
+  place: '',
+  date: '',
+  days: 1,
+  people: 1,
+  contact: '',
+  phone: '',
+  note: '',
+})
+
+const orderTotal = computed(() => bookingGuide.value ? bookingGuide.value.price * orderForm.days : 0)
+const extraFee = computed(() => {
+  if (!bookingGuide.value) return 0
+  return Math.round(bookingGuide.value.price * 0.1) * (orderForm.people - 1) * orderForm.days
+})
+const orderGrandTotal = computed(() => orderTotal.value + extraFee.value)
+
+function openBooking(guide) {
+  bookingGuide.value = guide
+  orderError.value = ''
+  Object.assign(orderForm, {
+    place: guide.places[0],
+    date: '',
+    days: 1,
+    people: 1,
+    contact: '',
+    phone: '',
+    note: '',
+  })
+}
+
+function closeBooking() {
+  bookingGuide.value = null
+  orderError.value = ''
+}
+
+async function submitOrder() {
+  if (!orderForm.date) { orderError.value = '请选择出发日期'; return }
+  if (!orderForm.contact.trim()) { orderError.value = '请填写联系人姓名'; return }
+  if (!/^1\d{10}$/.test(orderForm.phone)) { orderError.value = '请填写正确的11位手机号'; return }
+
+  const payload = {
+    guideId: bookingGuide.value.id,
+    place: orderForm.place,
+    date: orderForm.date,
+    days: orderForm.days,
+    people: orderForm.people,
+    contact: orderForm.contact.trim(),
+    phone: orderForm.phone,
+    note: orderForm.note,
+  }
+
+  try {
+    const res = await fetch('/api/orders', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    })
+    if (res.ok) {
+      const saved = await res.json()
+      myOrders.value.unshift(saved)
+      orderSuccess.value = saved
+      bookingGuide.value = null
+      return
+    }
+    orderError.value = (await res.text()) || '提交失败，请稍后重试'
+    return
+  } catch {
+    /* 后端不可用，降级为本地订单 */
+  }
+
+  const order = {
+    guide: bookingGuide.value.name,
+    color: bookingGuide.value.color,
+    place: orderForm.place,
+    date: orderForm.date,
+    days: orderForm.days,
+    people: orderForm.people,
+    contact: orderForm.contact,
+    phone: orderForm.phone,
+    total: orderGrandTotal.value,
+    no: 'OP' + Date.now().toString().slice(-8),
+  }
+  myOrders.value.unshift(order)
+  orderSuccess.value = order
+  bookingGuide.value = null
+}
+
+function maskPhone(phone) {
+  return phone.replace(/^(\d{3})\d{4}(\d{4})$/, '$1****$2')
+}
+
+/* ===== 后端 API 对接（后端不可用时自动降级为本地演示数据） ===== */
+async function fetchGuides() {
+  try {
+    const res = await fetch('/api/guides')
+    if (!res.ok) return
+    const data = await res.json()
+    if (Array.isArray(data) && data.length > 0) {
+      guides.value = data
+    }
+  } catch {
+    /* 后端未启动，继续使用本地数据 */
+  }
+}
+
+async function fetchOrders() {
+  try {
+    const res = await fetch('/api/orders')
+    if (!res.ok) return
+    const data = await res.json()
+    if (Array.isArray(data)) {
+      myOrders.value = data
+    }
+  } catch {
+    /* 后端未启动 */
+  }
+}
+
+onMounted(() => {
+  fetchGuides()
+  fetchOrders()
+})
 
 const tools = ref([
   { id: 1, icon: '🧭', name: '智能导航', description: 'AI智能路线规划' },
@@ -2263,5 +2710,627 @@ const tools = ref([
 
 .tool-use-btn:disabled:hover {
   background: #fff;
+}
+
+/* ===== 寻找导游界面 ===== */
+.find-guide-page {
+  margin-bottom: 24px;
+}
+
+.fg-hero {
+  background: linear-gradient(135deg, #2577e3 0%, #1a5fc7 100%);
+  border-radius: 12px;
+  padding: 32px;
+  text-align: center;
+  color: #fff;
+  margin-bottom: 16px;
+}
+
+.fg-hero h2 {
+  font-size: 26px;
+  margin-bottom: 6px;
+}
+
+.fg-hero p {
+  opacity: 0.85;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+.fg-search-box {
+  display: flex;
+  align-items: center;
+  max-width: 640px;
+  margin: 0 auto 14px;
+  background: #fff;
+  border-radius: 24px;
+  padding: 6px 8px 6px 18px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+.fg-search-icon {
+  color: #999;
+  margin-right: 8px;
+}
+
+.fg-search-box input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 15px;
+  padding: 10px 0;
+  min-width: 0;
+}
+
+.fg-search-btn {
+  background: #ff6b35;
+  color: #fff;
+  border: none;
+  padding: 10px 24px;
+  border-radius: 20px;
+  font-size: 15px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s;
+}
+
+.fg-search-btn:hover {
+  background: #e55520;
+}
+
+.fg-hot-places {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 13px;
+  opacity: 0.9;
+}
+
+.fg-place-tag {
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: #fff;
+  padding: 4px 14px;
+  border-radius: 14px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.fg-place-tag.active,
+.fg-place-tag:hover {
+  background: #fff;
+  color: #2577e3;
+}
+
+/* 筛选栏 */
+.fg-filter-bar {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  background: #fff;
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.fg-filter-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.fg-filter-item label {
+  font-size: 12px;
+  color: #999;
+}
+
+.fg-filter-item select {
+  padding: 7px 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 13px;
+  outline: none;
+  background: #fff;
+  min-width: 130px;
+}
+
+.fg-filter-item select:focus {
+  border-color: #2577e3;
+}
+
+.fg-reset-btn {
+  padding: 8px 18px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background: #fff;
+  color: #666;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.fg-reset-btn:hover {
+  border-color: #2577e3;
+  color: #2577e3;
+}
+
+.fg-section-header {
+  margin-bottom: 12px;
+}
+
+.fg-section-header h3 {
+  font-size: 20px;
+  color: #333;
+}
+
+.fg-section-header .highlight {
+  color: #ff6b35;
+}
+
+/* 导游卡片 */
+.fg-guide-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.fg-guide-card {
+  display: flex;
+  gap: 16px;
+  background: #fff;
+  border-radius: 12px;
+  padding: 18px 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  transition: box-shadow 0.2s;
+}
+
+.fg-guide-card:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+.fg-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 24px;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.fg-avatar.small {
+  width: 48px;
+  height: 48px;
+  font-size: 18px;
+}
+
+.fg-guide-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.fg-guide-name-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.fg-guide-name-row h4 {
+  font-size: 17px;
+  color: #333;
+}
+
+.fg-verified {
+  background: #e8f5e9;
+  color: #2e7d32;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+
+.fg-exp {
+  color: #999;
+  font-size: 12px;
+}
+
+.fg-intro {
+  font-size: 13px;
+  color: #666;
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+
+.fg-tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.fg-tag {
+  background: #f0f5ff;
+  color: #2577e3;
+  font-size: 11px;
+  padding: 2px 10px;
+  border-radius: 10px;
+}
+
+.fg-place-row {
+  font-size: 12px;
+  color: #888;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.fg-place-chip {
+  background: #fff7ef;
+  color: #ff6b35;
+  padding: 1px 8px;
+  border-radius: 8px;
+  font-size: 11px;
+}
+
+.fg-lang-row {
+  font-size: 12px;
+  color: #888;
+}
+
+.fg-guide-side {
+  width: 150px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 4px;
+  border-left: 1px solid #f0f0f0;
+  padding-left: 16px;
+}
+
+.fg-rating {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.fg-rating-score {
+  font-size: 20px;
+  font-weight: bold;
+  color: #ff9800;
+}
+
+.fg-rating-reviews {
+  font-size: 12px;
+  color: #999;
+}
+
+.fg-orders {
+  font-size: 12px;
+  color: #999;
+}
+
+.fg-price-row {
+  margin-top: 4px;
+}
+
+.fg-price {
+  font-size: 22px;
+  font-weight: bold;
+  color: #ff6b35;
+}
+
+.fg-price-unit {
+  font-size: 12px;
+  color: #999;
+}
+
+.fg-book-btn {
+  margin-top: 6px;
+  padding: 9px 22px;
+  border: none;
+  border-radius: 18px;
+  background: #2577e3;
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.fg-book-btn:hover {
+  background: #1a65c7;
+}
+
+.fg-empty {
+  background: #fff;
+  border-radius: 12px;
+  padding: 48px;
+  text-align: center;
+  color: #999;
+}
+
+.fg-empty p {
+  margin-bottom: 16px;
+  font-size: 15px;
+}
+
+/* 我的订单 */
+.fg-orders-section {
+  margin-top: 24px;
+}
+
+.fg-order-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #fff;
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin-bottom: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.fg-order-guide {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.fg-order-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 13px;
+  color: #666;
+}
+
+.fg-order-info strong {
+  font-size: 15px;
+  color: #333;
+}
+
+.fg-order-contact {
+  font-size: 13px;
+  color: #888;
+}
+
+.fg-order-status {
+  background: #fff7e6;
+  color: #fa8c16;
+  font-size: 12px;
+  padding: 4px 12px;
+  border-radius: 12px;
+  white-space: nowrap;
+}
+
+.fg-order-price {
+  font-size: 18px;
+  font-weight: bold;
+  color: #ff6b35;
+  white-space: nowrap;
+}
+
+/* 预约弹窗 */
+.fg-modal-mask {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.fg-modal {
+  background: #fff;
+  border-radius: 14px;
+  width: 560px;
+  max-width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 24px;
+}
+
+.fg-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.fg-modal-header h3 {
+  font-size: 18px;
+  color: #333;
+}
+
+.fg-modal-close {
+  border: none;
+  background: transparent;
+  font-size: 16px;
+  cursor: pointer;
+  color: #999;
+  padding: 4px;
+}
+
+.fg-modal-close:hover {
+  color: #333;
+}
+
+.fg-modal-guide {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #f7f9fc;
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+}
+
+.fg-modal-guide strong {
+  font-size: 15px;
+  color: #333;
+}
+
+.fg-modal-guide p {
+  font-size: 12px;
+  color: #888;
+  margin-top: 2px;
+}
+
+.fg-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.fg-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.fg-form-field.full {
+  grid-column: 1 / -1;
+}
+
+.fg-form-field label {
+  font-size: 12px;
+  color: #666;
+}
+
+.fg-form-field input,
+.fg-form-field select,
+.fg-form-field textarea {
+  padding: 9px 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+  outline: none;
+  font-family: inherit;
+  resize: vertical;
+}
+
+.fg-form-field input:focus,
+.fg-form-field select:focus,
+.fg-form-field textarea:focus {
+  border-color: #2577e3;
+}
+
+.fg-bill {
+  background: #f7f9fc;
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 8px;
+}
+
+.fg-bill-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: #666;
+  padding: 3px 0;
+}
+
+.fg-bill-row.total {
+  border-top: 1px dashed #ddd;
+  margin-top: 6px;
+  padding-top: 10px;
+  font-size: 14px;
+}
+
+.fg-bill-total {
+  color: #ff6b35;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.fg-form-error {
+  color: #f44336;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.fg-modal-footer {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+}
+
+.fg-cancel-btn {
+  padding: 10px 24px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background: #fff;
+  color: #666;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.fg-cancel-btn:hover {
+  border-color: #999;
+}
+
+.fg-submit-btn {
+  padding: 10px 24px;
+  border: none;
+  border-radius: 6px;
+  background: #2577e3;
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.fg-submit-btn:hover {
+  background: #1a65c7;
+}
+
+/* 成功弹窗 */
+.fg-modal.success {
+  width: 380px;
+  text-align: center;
+  padding: 36px 28px;
+}
+
+.fg-success-icon {
+  font-size: 56px;
+  margin-bottom: 12px;
+}
+
+.fg-modal.success h3 {
+  font-size: 20px;
+  color: #333;
+  margin-bottom: 8px;
+}
+
+.fg-modal.success p {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 6px;
+}
+
+.fg-success-order {
+  color: #999 !important;
+  font-size: 12px !important;
+  margin-bottom: 18px !important;
 }
 </style>
