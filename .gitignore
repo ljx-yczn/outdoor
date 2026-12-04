@@ -43,6 +43,9 @@ dist/
 ### 本地下载的构建工具（IDEA 自带 Maven，可删除） ###
 tools/
 
+### IDE 插件数据目录 ###
+.ai/
+
 ### 本地配置（含数据库密码，勿提交） ###
 **/application-local.yml
 .env

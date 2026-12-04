@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!--
+      聚合父工程：只负责把 backend 模块挂进 IDEA / Maven，
+      不做依赖继承（backend 自己以 spring-boot-starter-parent 为 parent）。
+      frontend 是独立的 Vite 项目，不纳入 Maven。
+    -->
+    <groupId>com.outdoorpartner</groupId>
+    <artifactId>outdoor-partner</artifactId>
+    <version>1.0.0</version>
+    <packaging>pom</packaging>
+    <name>outdoor-partner</name>
+
+    <modules>
+        <module>backend</module>
+    </modules>
+</project>
