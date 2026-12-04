@@ -52,6 +52,38 @@ public class GuideOrder {
     @Column(nullable = false, length = 20)
     private String status;
 
+    /** 已付金额（付费后记录） */
+    @Column(name = "paid_amount", nullable = false)
+    private int paidAmount;
+
+    /** 返还给游客的金额（游客失约返还70% / 导游失约全额退款） */
+    @Column(name = "refund_amount", nullable = false)
+    private int refundAmount;
+
+    /** 平台赔付给游客的金额（导游失约赔付20%） */
+    @Column(nullable = false)
+    private int compensation;
+
+    /** 导游信誉分变动（导游失约为负数，如 -10） */
+    @Column(name = "credit_change", nullable = false)
+    private int creditChange;
+
+    /** 订单结束/关闭时间 */
+    @Column(name = "finished_at")
+    private LocalDateTime finishedAt;
+
+    /** 星级评价 1-5，0 表示未评价 */
+    @Column(nullable = false)
+    private int rating;
+
+    /** 文字评价 */
+    @Column(length = 500)
+    private String review;
+
+    /** 评价时间 */
+    @Column(name = "rated_at")
+    private LocalDateTime ratedAt;
+
     @Column(name = "created_at", nullable = false)
     private LocalDateTime createdAt;
 
@@ -85,4 +117,20 @@ public class GuideOrder {
     public void setStatus(String status) { this.status = status; }
     public LocalDateTime getCreatedAt() { return createdAt; }
     public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
+    public int getPaidAmount() { return paidAmount; }
+    public void setPaidAmount(int paidAmount) { this.paidAmount = paidAmount; }
+    public int getRefundAmount() { return refundAmount; }
+    public void setRefundAmount(int refundAmount) { this.refundAmount = refundAmount; }
+    public int getCompensation() { return compensation; }
+    public void setCompensation(int compensation) { this.compensation = compensation; }
+    public int getCreditChange() { return creditChange; }
+    public void setCreditChange(int creditChange) { this.creditChange = creditChange; }
+    public LocalDateTime getFinishedAt() { return finishedAt; }
+    public void setFinishedAt(LocalDateTime finishedAt) { this.finishedAt = finishedAt; }
+    public int getRating() { return rating; }
+    public void setRating(int rating) { this.rating = rating; }
+    public String getReview() { return review; }
+    public void setReview(String review) { this.review = review; }
+    public LocalDateTime getRatedAt() { return ratedAt; }
+    public void setRatedAt(LocalDateTime ratedAt) { this.ratedAt = ratedAt; }
 }

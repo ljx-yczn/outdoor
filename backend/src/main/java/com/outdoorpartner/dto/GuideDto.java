@@ -17,6 +17,7 @@ public record GuideDto(
         String intro,
         List<String> tags,
         List<String> places,
-        List<String> languages
+        List<String> languages,
+        int creditScore
 ) {
 }

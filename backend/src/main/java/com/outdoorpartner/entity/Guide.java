@@ -52,6 +52,10 @@ public class Guide {
     @Column(length = 200)
     private String languages;
 
+    /** 信誉分（初始100，导游失约扣除） */
+    @Column(name = "credit_score", nullable = false)
+    private int creditScore = 100;
+
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
     public String getName() { return name; }
@@ -80,4 +84,6 @@ public class Guide {
     public void setPlaces(String places) { this.places = places; }
     public String getLanguages() { return languages; }
     public void setLanguages(String languages) { this.languages = languages; }
+    public int getCreditScore() { return creditScore; }
+    public void setCreditScore(int creditScore) { this.creditScore = creditScore; }
 }

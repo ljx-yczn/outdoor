@@ -1,0 +1,377 @@
+/* 我的订单页面 */
+.orders-page {
+  background: #fff;
+  border-radius: 12px;
+  padding: 24px 28px 28px;
+  min-height: 320px;
+}
+
+.orders-header h2 {
+  font-size: 24px;
+  margin: 0 0 6px;
+  color: #333;
+}
+
+.orders-header p {
+  margin: 0 0 20px;
+  font-size: 13px;
+  color: #999;
+}
+
+.orders-tabs {
+  display: flex;
+  gap: 8px;
+  border-bottom: 1px solid #f0f0f0;
+  margin-bottom: 20px;
+}
+
+.orders-tab {
+  padding: 10px 18px;
+  border: none;
+  background: none;
+  font-size: 14px;
+  color: #666;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s;
+}
+
+.orders-tab:hover {
+  color: #2577e3;
+}
+
+.orders-tab.active {
+  color: #2577e3;
+  font-weight: bold;
+  border-bottom-color: #2577e3;
+}
+
+.tab-count {
+  display: inline-block;
+  min-width: 16px;
+  padding: 0 4px;
+  margin-left: 6px;
+  border-radius: 8px;
+  background: #f0f0f0;
+  color: #888;
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: normal;
+}
+
+.orders-tab.active .tab-count {
+  background: #e6f0ff;
+  color: #2577e3;
+}
+
+.orders-page .fg-section-header {
+  display: flex;
+  align-items: center;
+}
+
+.orders-total {
+  font-size: 13px;
+  color: #999;
+  margin-left: auto;
+}
+
+.orders-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 48px 0;
+  color: #999;
+  font-size: 14px;
+}
+
+.orders-empty-icon {
+  font-size: 44px;
+  opacity: 0.5;
+}
+
+.orders-empty p {
+  margin: 0;
+}
+
+.fg-success-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+/* 我的订单列表 */
+.fg-orders-section {
+  margin-top: 0;
+}
+
+.fg-order-item {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: #fff;
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin-bottom: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.fg-order-main {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.fg-order-guide {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.fg-order-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 13px;
+  color: #666;
+}
+
+.fg-order-info strong {
+  font-size: 15px;
+  color: #333;
+}
+
+.fg-order-contact {
+  font-size: 13px;
+  color: #888;
+}
+
+.fg-order-status {
+  background: #fff7e6;
+  color: #fa8c16;
+  font-size: 12px;
+  padding: 4px 12px;
+  border-radius: 12px;
+  white-space: nowrap;
+}
+
+.fg-order-price {
+  font-size: 18px;
+  font-weight: bold;
+  color: #ff6b35;
+  white-space: nowrap;
+}
+
+/* 订单状态徽标 */
+.fg-order-status.st-contacting { background: #fff7e6; color: #fa8c16; }
+.fg-order-status.st-paid { background: #e6f7ff; color: #1890ff; }
+.fg-order-status.st-started { background: #f0f5ff; color: #2f54eb; }
+.fg-order-status.st-finished { background: #f6ffed; color: #52c41a; }
+.fg-order-status.st-cancelled_guest { background: #fff1f0; color: #f5222d; }
+.fg-order-status.st-cancelled_guide { background: #fff0f6; color: #eb2f96; }
+
+/* 流程进度条 */
+.fg-order-flow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  background: #fafafa;
+  border-radius: 8px;
+}
+
+.flow-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: #bfbfbf;
+}
+
+.flow-step i {
+  font-style: normal;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #e8e8e8;
+  color: #999;
+  font-size: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flow-step.active {
+  color: #ff6b35;
+  font-weight: bold;
+}
+
+.flow-step.active i {
+  background: #ff6b35;
+  color: #fff;
+}
+
+.flow-step.done {
+  color: #52c41a;
+}
+
+.flow-step.done i {
+  background: #52c41a;
+  color: #fff;
+}
+
+.flow-step + .flow-step::before {
+  content: '—';
+  color: #d9d9d9;
+  margin-right: 6px;
+}
+
+/* 订单操作按钮 */
+.fg-order-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.fg-order-btn {
+  padding: 6px 16px;
+  border-radius: 16px;
+  font-size: 13px;
+  border: 1px solid #d9d9d9;
+  background: #fff;
+  color: #555;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.fg-order-btn.primary {
+  background: #ff6b35;
+  border-color: #ff6b35;
+  color: #fff;
+}
+
+.fg-order-btn.primary:hover {
+  background: #e5522a;
+}
+
+.fg-order-btn.danger {
+  color: #f5222d;
+  border-color: #ffa39e;
+}
+
+.fg-order-btn.danger:hover {
+  background: #fff1f0;
+}
+
+/* 失约结算行 */
+.fg-order-settle {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 8px 12px;
+  background: #fafafa;
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+.fg-order-settle .settle-ok { color: #52c41a; }
+.fg-order-settle .settle-bad { color: #f5222d; }
+.fg-order-settle .settle-note { color: #999; margin-left: auto; }
+
+/* 取消订单弹窗 */
+.fg-cancel-modal {
+  width: 420px;
+  max-width: 100%;
+}
+
+.fg-cancel-tip {
+  font-size: 13px;
+  color: #888;
+  margin: 0 0 12px;
+}
+
+.fg-cancel-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.fg-cancel-option {
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 16px;
+  border: 1px solid #d9d9d9;
+  border-radius: 8px;
+  background: #fff;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.fg-cancel-option:hover {
+  border-color: #ff6b35;
+  background: #fff7f2;
+}
+
+.fg-cancel-option strong {
+  font-size: 14px;
+  color: #333;
+}
+
+.fg-cancel-option span {
+  font-size: 12px;
+  color: #999;
+}
+
+.fg-cancel-option.guide-no-show:hover {
+  border-color: #eb2f96;
+  background: #fff0f6;
+}
+
+.fg-cancel-back {
+  width: 100%;
+  margin-top: 14px;
+}
+
+/* 订单星级展示 */
+.fg-order-rating {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px;
+  background: #fffbe6;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.fg-order-rating .stars {
+  color: #faad14;
+  letter-spacing: 2px;
+  font-size: 16px;
+}
+
+.fg-order-rating .stars-empty {
+  color: #d9d9d9;
+}
+
+.fg-order-rating .rating-score {
+  color: #fa8c16;
+  font-weight: bold;
+}
+
+.fg-order-rating .rating-review {
+  color: #888;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+

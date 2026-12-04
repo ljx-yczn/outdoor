@@ -21,7 +21,8 @@ CREATE TABLE IF NOT EXISTS guides (
   intro            VARCHAR(500) COMMENT '个人简介',
   tags             VARCHAR(200) COMMENT '标签,逗号分隔',
   places           VARCHAR(200) COMMENT '服务地点,逗号分隔',
-  languages        VARCHAR(200) COMMENT '语言,逗号分隔'
+  languages        VARCHAR(200) COMMENT '语言,逗号分隔',
+  credit_score     INT          NOT NULL DEFAULT 100 COMMENT '信誉分(导游失约扣除)'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='导游';
 
 -- 预约订单表
@@ -39,7 +40,15 @@ CREATE TABLE IF NOT EXISTS orders (
   phone      VARCHAR(20)  NOT NULL COMMENT '手机号',
   note       VARCHAR(500) COMMENT '备注',
   total      INT          NOT NULL COMMENT '订单总额',
-  status     VARCHAR(20)  NOT NULL DEFAULT 'PENDING' COMMENT '状态:PENDING待确认',
+  status     VARCHAR(20)  NOT NULL DEFAULT 'CONTACTING' COMMENT '状态:CONTACTING电话咨询/PAID已付费/STARTED进行中/FINISHED已完成/CANCELLED_GUEST游客失约/CANCELLED_GUIDE导游失约',
+  paid_amount INT         NOT NULL DEFAULT 0 COMMENT '已付金额',
+  refund_amount INT      NOT NULL DEFAULT 0 COMMENT '退款金额',
+  compensation  INT      NOT NULL DEFAULT 0 COMMENT '赔付金额(导游失约20%)',
+  credit_change INT      NOT NULL DEFAULT 0 COMMENT '导游信誉分变动',
+  finished_at DATETIME   COMMENT '结束时间',
+  rating        TINYINT  NOT NULL DEFAULT 0 COMMENT '星级评价1-5, 0未评价',
+  review        VARCHAR(500) COMMENT '文字评价',
+  rated_at      DATETIME COMMENT '评价时间',
   created_at DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
   INDEX idx_guide (guide_id),
   INDEX idx_status (status)

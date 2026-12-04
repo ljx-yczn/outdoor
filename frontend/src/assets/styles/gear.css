@@ -1,0 +1,585 @@
+/* 户外装备分类切换 */
+.gear-page-header {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin-bottom: 16px;
+}
+
+.gear-title h2 {
+  font-size: 24px;
+  margin: 0 0 6px;
+  color: #333;
+}
+
+.gear-title h2 .highlight {
+  color: #ff6b35;
+}
+
+.gear-title p {
+  margin: 0 0 16px;
+  font-size: 13px;
+  color: #999;
+}
+
+.gear-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.gear-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 16px;
+  border: 1px solid #e5e5e5;
+  border-radius: 20px;
+  background: #fff;
+  color: #555;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.gear-tab:hover {
+  border-color: #2577e3;
+  color: #2577e3;
+}
+
+.gear-tab.active {
+  background: #2577e3;
+  border-color: #2577e3;
+  color: #fff;
+  font-weight: bold;
+}
+
+.gear-tab-icon {
+  font-size: 15px;
+}
+
+.gear-cat-banner {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 10px 14px;
+  background: #f6f9ff;
+  border-left: 3px solid #2577e3;
+  border-radius: 0 6px 6px 0;
+  font-size: 13px;
+  color: #888;
+}
+
+.gear-cat-banner strong {
+  color: #2577e3;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+
+/* 酒店预订表单 */
+.hotel-booking {
+  background: linear-gradient(135deg, #e8f4fd 0%, #d6eaf8 100%);
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 16px;
+}
+
+.booking-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.booking-header h2 {
+  font-size: 22px;
+  color: #1a3a5c;
+}
+
+.booking-tags {
+  display: flex;
+  gap: 8px;
+}
+
+.tag安心订 {
+  background: #2577e3;
+  color: #fff;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 13px;
+}
+
+.tag放心住 {
+  background: #fff;
+  color: #2577e3;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 13px;
+  border: 1px solid #2577e3;
+}
+
+.booking-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.form-row {
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+}
+
+.form-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.form-group label {
+  font-size: 12px;
+  color: #666;
+}
+
+.form-group input,
+.form-group select {
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+  outline: none;
+  background: #fff;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: #2577e3;
+}
+
+.date-group .date-input {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.date-input .nights {
+  color: #999;
+  font-size: 13px;
+}
+
+.keyword-group input {
+  flex: 1;
+}
+
+.search-hotel-btn {
+  background: #2577e3;
+  color: #fff;
+  border: none;
+  padding: 10px 32px;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+  white-space: nowrap;
+  height: 42px;
+}
+
+.search-hotel-btn:hover {
+  background: #1a65c7;
+}
+
+/* 广告横幅 */
+.promo-banner {
+  background: linear-gradient(90deg, #ff6b35 0%, #f7931e 100%);
+  border-radius: 12px;
+  padding: 16px 24px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+}
+
+.promo-content {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: #fff;
+}
+
+.promo-tag {
+  background: rgba(255,255,255,0.2);
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.promo-text h3 {
+  font-size: 18px;
+  margin-bottom: 4px;
+}
+
+.promo-text p {
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+/* 快捷链接 */
+.quick-links {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.quick-link-item {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #fff;
+  padding: 16px 20px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: box-shadow 0.2s;
+}
+
+.quick-link-item:hover {
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+
+.ql-icon {
+  font-size: 28px;
+}
+
+.ql-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ql-text strong {
+  font-size: 16px;
+  color: #333;
+}
+
+.ql-text span {
+  font-size: 13px;
+  color: #999;
+}
+
+/* 酒店推荐 */
+.hotel-recommend {
+  margin-bottom: 24px;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.section-header h3 {
+  font-size: 20px;
+  color: #333;
+}
+
+.section-header h3 .highlight {
+  color: #ff6b35;
+}
+
+.city-tabs {
+  display: flex;
+  gap: 8px;
+}
+
+.city-tab {
+  padding: 6px 16px;
+  border: 1px solid #ddd;
+  border-radius: 16px;
+  background: #fff;
+  cursor: pointer;
+  font-size: 13px;
+  color: #666;
+  transition: all 0.2s;
+}
+
+.city-tab.active {
+  border-color: #2577e3;
+  color: #2577e3;
+  background: #f0f7ff;
+}
+
+.city-tab:hover {
+  border-color: #2577e3;
+  color: #2577e3;
+}
+
+.hotel-cards {
+  display: flex;
+  gap: 16px;
+}
+
+.hotel-card {
+  flex: 1;
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  transition: transform 0.2s, box-shadow 0.2s;
+  cursor: pointer;
+}
+
+.hotel-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+}
+
+.hotel-img {
+  height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.hotel-img-text {
+  color: #fff;
+  font-size: 18px;
+  font-weight: bold;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+}
+
+.ad-tag {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: rgba(0,0,0,0.5);
+  color: #fff;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 3px;
+}
+
+.hotel-info {
+  padding: 12px;
+}
+
+.hotel-info h4 {
+  font-size: 14px;
+  color: #333;
+  margin-bottom: 6px;
+  line-height: 1.4;
+}
+
+.hotel-rating {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.rating-score {
+  background: #2577e3;
+  color: #fff;
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.rating-label {
+  color: #2577e3;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.rating-review {
+  color: #999;
+  font-size: 12px;
+}
+
+.hotel-price {
+  text-align: right;
+}
+
+.original-price {
+  color: #ccc;
+  text-decoration: line-through;
+  font-size: 13px;
+  margin-right: 6px;
+}
+
+.current-price {
+  color: #ff6b35;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+/* 当季热推 */
+.seasonal-recommend {
+  margin-bottom: 24px;
+}
+
+.departure-select {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #666;
+}
+
+.departure-select select {
+  padding: 4px 12px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  outline: none;
+}
+
+.seasonal-grid {
+  display: flex;
+  gap: 16px;
+}
+
+.seasonal-block {
+  flex: 1;
+  background: #fff;
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.block-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.block-icon {
+  font-size: 20px;
+}
+
+.block-header h4 {
+  font-size: 15px;
+  color: #333;
+}
+
+.tour-list,
+.flight-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tour-item,
+.flight-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid #f5f5f5;
+}
+
+.tour-rank,
+.flight-rank {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: bold;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.rank-1 { background: #ff4444; }
+.rank-2 { background: #ff8c00; }
+.rank-3 { background: #ffcc00; color: #333; }
+
+.tour-img,
+.flight-img {
+  width: 60px;
+  height: 45px;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.tour-info,
+.flight-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.tour-name {
+  font-size: 13px;
+  color: #333;
+  margin-bottom: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tour-meta {
+  display: flex;
+  gap: 8px;
+  font-size: 12px;
+  color: #999;
+}
+
+.tour-score {
+  color: #2577e3;
+}
+
+.tour-price {
+  color: #ff6b35;
+  font-size: 14px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.flight-route {
+  font-size: 13px;
+  color: #333;
+  font-weight: bold;
+}
+
+.flight-tag {
+  display: inline-block;
+  background: #e8f5e9;
+  color: #4caf50;
+  font-size: 11px;
+  padding: 1px 6px;
+  border-radius: 3px;
+  margin-top: 2px;
+}
+
+.flight-date {
+  font-size: 11px;
+  color: #999;
+  margin-top: 2px;
+}
+
+.flight-price-area {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.flight-price {
+  color: #ff6b35;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.flight-discount {
+  font-size: 11px;
+  color: #999;
+}
+

@@ -1,0 +1,320 @@
+.ctrip-layout {
+  min-height: 100vh;
+  background: #f0f2f5;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+}
+
+/* 顶部导航栏 */
+.top-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fff;
+  padding: 10px 24px;
+  border-bottom: 1px solid #e8e8e8;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.logo-icon {
+  font-size: 28px;
+}
+
+.logo-text {
+  font-size: 22px;
+  font-weight: bold;
+  color: #2577e3;
+}
+
+.search-bar {
+  display: flex;
+  border: 2px solid #2577e3;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.search-bar input {
+  width: 320px;
+  padding: 8px 14px;
+  border: none;
+  outline: none;
+  font-size: 14px;
+}
+
+.search-btn {
+  background: #2577e3;
+  color: #fff;
+  border: none;
+  padding: 8px 16px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 14px;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: #333;
+}
+
+.nav-link:hover {
+  color: #2577e3;
+}
+
+.nav-link.active {
+  color: #2577e3;
+  font-weight: bold;
+}
+
+.nav-order-count,
+.badge-count {
+  display: inline-block;
+  min-width: 16px;
+  padding: 0 4px;
+  margin-left: 4px;
+  border-radius: 8px;
+  background: #ff4d4f;
+  color: #fff;
+  font-size: 11px;
+  line-height: 16px;
+  text-align: center;
+  font-weight: normal;
+}
+
+.nav-icons {
+  font-size: 18px;
+  letter-spacing: 4px;
+}
+
+/* 主体布局 */
+.main-body {
+  display: flex;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 16px 0;
+  gap: 0;
+}
+
+/* 左侧菜单 */
+.sidebar {
+  width: 180px;
+  flex-shrink: 0;
+  background: #fff;
+  border-radius: 8px;
+  padding: 8px 0;
+  height: fit-content;
+  position: sticky;
+  top: 70px;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  text-decoration: none;
+  color: #333;
+  font-size: 14px;
+  transition: all 0.2s;
+  position: relative;
+  cursor: pointer;
+}
+
+.nav-item:hover {
+  background: #e8f0fe;
+  color: #1a5bc7;
+}
+
+.nav-item.active {
+  background: #1a65c7;
+  color: #fff;
+  border-radius: 0 20px 20px 0;
+  margin-right: 8px;
+  font-weight: 500;
+}
+
+.nav-item.active:hover {
+  background: #1557b0;
+}
+
+.nav-icon {
+  font-size: 16px;
+}
+
+.badge-new {
+  position: absolute;
+  right: 12px;
+  background: #ff6b35;
+  color: #fff;
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 8px;
+}
+
+.nav-caret {
+  margin-left: auto;
+  font-size: 18px;
+  line-height: 1;
+  color: #999;
+}
+
+.nav-item.active .nav-caret {
+  color: #fff;
+}
+
+
+.sidebar-divider {
+  height: 1px;
+  background: #eee;
+  margin: 6px 16px;
+}
+
+/* 主内容区 */
+.content {
+  flex: 1;
+  padding: 0 16px;
+  min-width: 0;
+}
+
+
+/* 右侧栏 */
+.right-sidebar {
+  width: 260px;
+  flex-shrink: 0;
+  padding-left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.city-guide {
+  background: linear-gradient(180deg, #1a3a5c 0%, #2c5282 100%);
+  border-radius: 12px;
+  padding: 16px;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+  min-height: 380px;
+}
+
+.city-guide h4 {
+  font-size: 15px;
+  margin-bottom: 12px;
+}
+
+.guide-carousel {
+  margin-bottom: 12px;
+}
+
+.carousel-dots {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.4);
+}
+
+.dot.active {
+  background: #fff;
+  width: 20px;
+  border-radius: 4px;
+}
+
+.guide-hotels {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.guide-hotel-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255,255,255,0.15);
+  padding: 8px 10px;
+  border-radius: 8px;
+}
+
+.guide-hotel-img {
+  width: 50px;
+  height: 40px;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.guide-hotel-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 13px;
+}
+
+.guide-hotel-price {
+  color: #ffd700;
+  font-size: 12px;
+}
+
+.ranking-banner {
+  background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+  border-radius: 12px;
+  padding: 20px;
+  color: #fff;
+  cursor: pointer;
+}
+
+.ranking-content h4 {
+  font-size: 18px;
+  margin-bottom: 4px;
+}
+
+.ranking-content p {
+  font-size: 13px;
+  opacity: 0.8;
+}
+
+.business-banner {
+  background: linear-gradient(135deg, #2577e3 0%, #1a5fc7 100%);
+  border-radius: 12px;
+  padding: 20px;
+  color: #fff;
+  cursor: pointer;
+}
+
+.business-content h4 {
+  font-size: 18px;
+  margin-bottom: 4px;
+}
+
+.business-content p {
+  font-size: 12px;
+  opacity: 0.85;
+}
+
