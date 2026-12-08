@@ -350,3 +350,149 @@
   font-size: 15px;
 }
 
+/* 导游服务发布 */
+.find-guide-page .fg-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.fg-publish-btn {
+  flex-shrink: 0;
+  padding: 9px 18px;
+  border: none;
+  border-radius: 20px;
+  background: #ff6b35;
+  color: #fff;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.fg-publish-btn:hover {
+  background: #e85a25;
+}
+
+.fg-publish-success {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  padding: 12px 16px;
+  border: 1px solid #b7eb8f;
+  border-radius: 8px;
+  background: #f6ffed;
+  color: #389e0d;
+  font-size: 13px;
+}
+
+.fg-publish-success-close {
+  border: none;
+  background: none;
+  color: #389e0d;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* 分页 */
+.fg-page-hint {
+  font-size: 13px;
+  color: #999;
+  font-weight: normal;
+}
+
+.fg-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.fg-page-btn {
+  min-width: 36px;
+  padding: 7px 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background: #fff;
+  color: #555;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.fg-page-btn:hover:not(:disabled):not(.active) {
+  border-color: #2577e3;
+  color: #2577e3;
+}
+
+.fg-page-btn.active {
+  background: #2577e3;
+  border-color: #2577e3;
+  color: #fff;
+}
+
+.fg-page-btn:disabled {
+  background: #f7f7f7;
+  color: #bbb;
+  cursor: not-allowed;
+}
+
+/* 分页跳转 */
+.fg-page-jump {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 16px;
+  padding-left: 16px;
+  border-left: 1px solid #e8e8e8;
+  font-size: 13px;
+  color: #666;
+}
+
+.fg-page-jump input {
+  width: 52px;
+  height: 30px;
+  padding: 0 6px;
+  border: 1px solid #dcdcdc;
+  border-radius: 4px;
+  font-size: 13px;
+  font-family: inherit;
+  text-align: center;
+  outline: none;
+  background: #fff;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.fg-page-jump input:focus {
+  border-color: #2577e3;
+  box-shadow: 0 0 0 2px rgba(37, 119, 227, 0.15);
+}
+
+.fg-page-jump-btn {
+  height: 30px;
+  padding: 0 14px;
+  margin-left: 4px;
+  border: 1px solid #2577e3;
+  border-radius: 4px;
+  background: #fff;
+  color: #2577e3;
+  font-size: 13px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.fg-page-jump-btn:hover {
+  background: #2577e3;
+  color: #fff;
+}
+
+.fg-page-jump-btn:active {
+  background: #1a65c7;
+  border-color: #1a65c7;
+}

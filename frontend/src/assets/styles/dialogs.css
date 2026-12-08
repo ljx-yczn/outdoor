@@ -301,3 +301,111 @@
   font-size: 12px !important;
   margin-bottom: 18px !important;
 }
+
+/* 导游服务发布弹窗 */
+.fg-publish-modal {
+  width: 640px;
+}
+
+.fg-publish-note {
+  margin: 0 0 16px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: #f6f9ff;
+  color: #666;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.fg-choice-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 2px 0;
+}
+
+.fg-choice-chip {
+  padding: 6px 14px;
+  border: 1px solid #ddd;
+  border-radius: 16px;
+  background: #fff;
+  color: #666;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.fg-choice-chip:hover {
+  border-color: #2577e3;
+  color: #2577e3;
+}
+
+.fg-choice-chip.active {
+  border-color: #2577e3;
+  background: #e6f0ff;
+  color: #2577e3;
+  font-weight: bold;
+}
+
+.fg-custom-place {
+  margin-top: 8px;
+}
+
+.fg-place-groups {
+  max-height: 180px;
+  overflow-y: auto;
+  border: 1px solid #eee;
+  border-radius: 6px;
+  padding: 4px 8px;
+}
+
+.fg-place-group {
+  border-bottom: 1px solid #f2f2f2;
+  padding: 4px 0;
+}
+
+.fg-place-group:last-child {
+  border-bottom: none;
+}
+
+.fg-place-group summary {
+  cursor: pointer;
+  font-size: 12px;
+  color: #555;
+  padding: 2px 0;
+  user-select: none;
+}
+
+.fg-group-count {
+  color: #999;
+  font-size: 11px;
+}
+
+.fg-place-group .fg-choice-chips {
+  margin: 6px 0 4px;
+}
+
+.fg-color-options {
+  display: flex;
+  gap: 10px;
+  margin: 4px 0;
+}
+
+.fg-color-dot {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.fg-color-dot:hover {
+  transform: scale(1.1);
+}
+
+.fg-color-dot.active {
+  border-color: #2577e3;
+  box-shadow: 0 0 0 2px #fff inset;
+}

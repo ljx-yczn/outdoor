@@ -1,5 +1,6 @@
 package com.outdoorpartner.service;
 
+import com.outdoorpartner.dto.GuideCreateRequest;
 import com.outdoorpartner.dto.GuideDto;
 import com.outdoorpartner.dto.OrderDto;
 import com.outdoorpartner.dto.OrderRequest;
@@ -39,6 +40,44 @@ public class GuideService {
 
     private boolean isBlank(String s) {
         return s == null || s.isBlank();
+    }
+
+    /** 发布导游服务：新发布一律未认证、零评分零单量，信誉分初始 100 */
+    @Transactional
+    public GuideDto createGuide(GuideCreateRequest req) {
+        List<String> places = clean(req.places());
+        List<String> languages = clean(req.languages());
+        List<String> tags = clean(req.tags());
+        if (places.isEmpty()) throw new IllegalArgumentException("请至少填写一个服务地点");
+        if (languages.isEmpty()) throw new IllegalArgumentException("请至少选择一种服务语言");
+
+        Guide guide = new Guide();
+        guide.setName(req.name().trim());
+        guide.setVerified(false);
+        guide.setYears(req.years());
+        guide.setRating(0.0);
+        guide.setReviews(0);
+        guide.setOrders(0);
+        guide.setPrice(req.price());
+        guide.setColor(isBlank(req.color()) ? "#4a6741" : req.color().trim());
+        guide.setType(req.type().trim());
+        guide.setIntro(req.intro().trim());
+        guide.setTags(String.join(",", tags));
+        guide.setPlaces(String.join(",", places));
+        guide.setLanguages(String.join(",", languages));
+        guide.setCreditScore(100);
+        return toDto(guideRepository.save(guide));
+    }
+
+    /** 去空、去重、去首尾空白，并去掉会破坏 CSV 的逗号 */
+    private List<String> clean(List<String> values) {
+        if (values == null) return List.of();
+        return values.stream()
+                .filter(v -> v != null && !v.isBlank())
+                .map(v -> v.trim().replace(",", "").replace("，", ""))
+                .filter(v -> !v.isEmpty())
+                .distinct()
+                .collect(Collectors.toList());
     }
 
     @Transactional

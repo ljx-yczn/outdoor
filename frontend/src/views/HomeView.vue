@@ -1,5 +1,5 @@
 <template>
-  <div class="ctrip-layout">
+  <div class="app-layout">
     <!-- 顶部导航栏 -->
     <header class="top-nav">
       <div class="nav-left">
@@ -57,6 +57,10 @@
             <span class="nav-icon">🙋</span> 寻找导游
             <span class="badge-new">NEW</span>
           </a>
+          <a href="#" class="nav-item new-item" :class="{ active: currentView === 'partner-market' }" @click.prevent="currentView = 'partner-market'">
+            <span class="nav-icon">🤝</span> 伙伴市场
+            <span class="badge-new">NEW</span>
+          </a>
           <a href="#" class="nav-item" :class="{ active: currentView === 'orders' }" @click.prevent="currentView = 'orders'">
             <span class="nav-icon">📋</span> 我的订单
             <span class="badge-count" v-if="pendingOrderCount" title="待处理订单">{{ pendingOrderCount }}</span>
@@ -81,10 +85,12 @@
         <InsuranceView v-else-if="currentView === 'insurance'" />
         <TeamView v-else-if="currentView === 'team'" />
         <FindGuideView v-else-if="currentView === 'find-guide'" />
+        <PartnerMarketView v-else-if="currentView === 'partner-market'" />
         <OrdersView v-else-if="currentView === 'orders'" />
         <ExpertView v-else-if="currentView === 'expert'" />
         <AboutView v-else-if="currentView === 'about'" />
         <OrderDialogs />
+        <PublishGuideDialog />
       </main>
 
       <!-- 右侧栏 -->
@@ -132,7 +138,7 @@
 import { onMounted } from 'vue'
 import {
   currentView, isGearView, pendingOrderCount, openGear, guideHotels,
-  fetchGuides, fetchOrders,
+  fetchAttractions, fetchGuides, fetchOrders,
 } from '@/stores/appState'
 import GearView from './GearView.vue'
 import AiRouteView from './AiRouteView.vue'
@@ -143,12 +149,15 @@ import MemberView from './MemberView.vue'
 import InsuranceView from './InsuranceView.vue'
 import TeamView from './TeamView.vue'
 import FindGuideView from './FindGuideView.vue'
+import PartnerMarketView from './PartnerMarketView.vue'
 import OrdersView from './OrdersView.vue'
 import ExpertView from './ExpertView.vue'
 import AboutView from './AboutView.vue'
 import OrderDialogs from '@/components/OrderDialogs.vue'
+import PublishGuideDialog from '@/components/PublishGuideDialog.vue'
 
 onMounted(() => {
+  fetchAttractions()
   fetchGuides()
   fetchOrders()
 })

@@ -7,6 +7,7 @@ import './assets/styles/layout.css'
 import './assets/styles/gear.css'
 import './assets/styles/navigation.css'
 import './assets/styles/find-guide.css'
+import './assets/styles/partner-market.css'
 import './assets/styles/orders.css'
 import './assets/styles/dialogs.css'
 

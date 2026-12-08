@@ -175,6 +175,8 @@
 .fg-order-status.st-paid { background: #e6f7ff; color: #1890ff; }
 .fg-order-status.st-started { background: #f0f5ff; color: #2f54eb; }
 .fg-order-status.st-finished { background: #f6ffed; color: #52c41a; }
+.fg-order-status.st-joined { background: #f0f5ff; color: #2f54eb; }
+.fg-order-status.st-published { background: #fff7e6; color: #fa8c16; }
 .fg-order-status.st-cancelled_guest { background: #fff1f0; color: #f5222d; }
 .fg-order-status.st-cancelled_guide { background: #fff0f6; color: #eb2f96; }
 

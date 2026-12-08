@@ -10,8 +10,8 @@
         <input
           type="text"
           v-model="placeQuery"
-          placeholder="搜索地点，如：川西、黄山、贡嘎..."
-          @keyup.enter="searchGuides"
+          placeholder="搜索地点，如：北京、四川、贡嘎、黄山..."
+          @input="searchGuides(); guidePage = 1"
         />
         <button class="fg-search-btn" @click="searchGuides">搜索导游</button>
       </div>
@@ -31,21 +31,23 @@
     <div class="fg-filter-bar">
       <div class="fg-filter-item">
         <label>服务地点</label>
-        <select v-model="filterPlace">
+        <select v-model="filterPlace" @change="guidePage = 1">
           <option value="">全部</option>
-          <option v-for="p in allPlaces" :key="p" :value="p">{{ p }}</option>
+          <optgroup v-for="g in placeGroups" :key="g.label" :label="g.label">
+            <option v-for="p in g.places" :key="p" :value="p">{{ p }}</option>
+          </optgroup>
         </select>
       </div>
       <div class="fg-filter-item">
         <label>导游类型</label>
-        <select v-model="filterType">
+        <select v-model="filterType" @change="guidePage = 1">
           <option value="">全部</option>
           <option v-for="t in guideTypes" :key="t" :value="t">{{ t }}</option>
         </select>
       </div>
       <div class="fg-filter-item">
         <label>语言</label>
-        <select v-model="filterLang">
+        <select v-model="filterLang" @change="guidePage = 1">
           <option value="">全部</option>
           <option>普通话</option>
           <option>英语</option>
@@ -54,11 +56,9 @@
         </select>
       </div>
       <div class="fg-filter-item">
-        <label>价格排序</label>
-        <select v-model="sortPrice">
-          <option value="">默认</option>
-          <option value="asc">价格从低到高</option>
-          <option value="desc">价格从高到低</option>
+        <label>排序方式</label>
+        <select v-model="sortBy" @change="guidePage = 1">
+          <option v-for="o in SORT_OPTIONS" :key="o.value" :value="o.value">{{ o.label }}</option>
         </select>
       </div>
       <button class="fg-reset-btn" @click="resetFilters">重置</button>
@@ -66,10 +66,15 @@
 
     <!-- 导游列表 -->
     <div class="fg-section-header">
-      <h3>为你找到 <span class="highlight">{{ filteredGuides.length }}</span> 位导游</h3>
+      <h3>为你找到 <span class="highlight">{{ filteredGuides.length }}</span> 位导游<span class="fg-page-hint"> · 第 {{ guidePage }}/{{ guideTotalPages }} 页</span></h3>
+      <button class="fg-publish-btn" @click="openPublish">＋ 发布我的导游服务</button>
+    </div>
+    <div class="fg-publish-success" v-if="publishSuccess">
+      <span>✅ {{ publishSuccess }}</span>
+      <button class="fg-publish-success-close" @click="dismissPublishSuccess">✕</button>
     </div>
     <div class="fg-guide-list">
-      <div class="fg-guide-card" v-for="g in filteredGuides" :key="g.id">
+      <div class="fg-guide-card" v-for="g in pagedGuides" :key="g.id">
         <div class="fg-avatar" :style="{ background: g.color }">{{ g.name.charAt(0) }}</div>
         <div class="fg-guide-main">
           <div class="fg-guide-name-row">
@@ -106,9 +111,28 @@
       </div>
     </div>
 
+    <!-- 分页 -->
+    <div class="fg-pagination" v-if="guideTotalPages > 1">
+      <button class="fg-page-btn" :disabled="guidePage === 1" @click="goGuidePage(guidePage - 1)">‹ 上一页</button>
+      <button
+        v-for="p in guideTotalPages"
+        :key="p"
+        class="fg-page-btn"
+        :class="{ active: guidePage === p }"
+        @click="goGuidePage(p)"
+      >{{ p }}</button>
+      <button class="fg-page-btn" :disabled="guidePage === guideTotalPages" @click="goGuidePage(guidePage + 1)">下一页 ›</button>
+      <div class="fg-page-jump">
+        <span>跳至</span>
+        <input type="number" v-model.number="jumpPage" :min="1" :max="guideTotalPages" @keyup.enter="jumpToPage" />
+        <span>页</span>
+        <button class="fg-page-jump-btn" @click="jumpToPage">确定</button>
+      </div>
+    </div>
+
   </div>
 </template>
 
 <script setup>
-import { allPlaces, currentView, filterLang, filterPlace, filterType, filteredGuides, guideTypes, hotPlaces, openBooking, placeQuery, resetFilters, searchGuides, selectPlace, sortPrice } from '@/stores/appState'
+import { placeGroups, currentView, filterLang, filterPlace, filterType, filteredGuides, pagedGuides, guidePage, guideTotalPages, goGuidePage, sortBy, SORT_OPTIONS, guideTypes, hotPlaces, openBooking, openPublish, placeQuery, publishSuccess, dismissPublishSuccess, resetFilters, searchGuides, selectPlace, jumpPage, jumpToPage } from '@/stores/appState'
 </script>

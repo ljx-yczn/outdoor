@@ -1,5 +1,10 @@
 server:
   port: 8080
+  servlet:
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
 
 spring:
   # 本地私密配置（数据库密码等）放在同目录 application-local.yml，已被 .gitignore 忽略

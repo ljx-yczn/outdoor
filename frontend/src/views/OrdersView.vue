@@ -26,17 +26,34 @@
       </div>
       <div class="fg-order-item" v-for="(o, i) in filteredOrders" :key="o.id || i">
         <div class="fg-order-main">
-          <div class="fg-order-guide" :style="{ background: o.color }">{{ o.guide.charAt(0) }}</div>
+          <div class="fg-order-guide" :style="{ background: o.color }">{{ o.kind === 'partner' ? '🤝' : (o.kind === 'guide-publish' ? ' 🙋' : o.guide.charAt(0)) }}</div>
           <div class="fg-order-info">
             <strong>{{ o.guide }}</strong>
-            <span>{{ o.place }} · {{ o.date }} · {{ o.days }}天{{ o.people }}人</span>
+            <span v-if="o.kind === 'guide-publish'">📍 {{ o.place }} · 我的导游服务</span>
+            <span v-else>{{ o.place }} · {{ o.date }} · {{ o.days }}天{{ o.people }}人</span>
           </div>
-          <div class="fg-order-contact">{{ o.contact }} {{ maskPhone(o.phone) }}</div>
+          <div class="fg-order-contact" v-if="o.kind === 'partner'">发起人 {{ o.contact }}</div>
+          <div class="fg-order-contact" v-else-if="o.kind === 'guide-publish'">我发布的服务 · 待平台认证</div>
+          <div class="fg-order-contact" v-else>{{ o.contact }} {{ maskPhone(o.phone) }}</div>
           <span class="fg-order-status" :class="statusClass(o.status)">{{ statusLabel(o.status) }}</span>
-          <div class="fg-order-price">¥{{ o.total }}</div>
+          <div class="fg-order-price" v-if="o.kind === 'partner'">伙伴招募</div>
+          <div class="fg-order-price" v-else-if="o.kind === 'guide-publish'">¥{{ o.total }}/天</div>
+          <div class="fg-order-price" v-else>¥{{ o.total }}</div>
+        </div>
+        <!-- 伙伴招募 Joining 提示 -->
+        <div class="fg-order-flow" v-if="o.kind === 'partner'">
+          <span class="flow-step done"><i>✓</i>已加入队伍</span>
+          <span class="flow-step"><i>2</i>等待出发</span>
+          <span class="flow-step"><i>3</i>行程结束</span>
+        </div>
+        <!-- 导游发布进度 -->
+        <div class="fg-order-flow" v-else-if="o.kind === 'guide-publish'">
+          <span class="flow-step done"><i>✓</i>已发布</span>
+          <span class="flow-step"><i>2</i>平台认证</span>
+          <span class="flow-step"><i>3</i>接受预约</span>
         </div>
         <!-- 流程进度：电话咨询 → 付费 → 见面开始 → 订单结束 -->
-        <div class="fg-order-flow" v-if="isFlowStatus(o.status)">
+        <div class="fg-order-flow" v-else-if="isFlowStatus(o.status)">
           <span
             v-for="step in ORDER_FLOW"
             :key="step.key"
